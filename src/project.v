@@ -72,7 +72,7 @@ module tt_um_jclanas2019_minirv32e_v5 (
     wire [31:0] c_rdata, q_rdata;
     wire [24:0] c_refill_addr;
 
-    icache #(.LINES(8)) u_cache (
+    icache #(.LINES(4)) u_cache (
         .clk(clk), .rst(rst), .enable(cfg_cache), .flush(fence_pulse),
         .req(mem_valid && use_cache), .addr(mem_addr[24:0]),
         .hit(c_hit), .rdata(c_rdata),
@@ -82,19 +82,15 @@ module tt_um_jclanas2019_minirv32e_v5 (
 
     // ----------------------------------------------------------------- QSPI
     // ------------------------------------------- búfer de datos (v5)
-    wire        use_sbuf = mem_valid && !mem_instr && is_ext && (mem_wstrb == 4'b0000) && cfg_sbuf;
+    wire        use_sbuf = mem_valid && !mem_instr && is_ext && (mem_wstrb == 4'b0000) && cfg_sbuf && 1'b0;  // sin buffer de datos
     wire        s_hit, s_refill;
     wire [31:0] s_bdata;
     wire [24:0] s_refill_addr;
 
-    sbuf u_sbuf (
-        .clk(clk), .rst(rst), .enable(cfg_sbuf),
-        .req(use_sbuf), .addr(mem_addr[24:0]), .hit(s_hit), .rdata(s_bdata),
-        .wr(mem_valid && is_ext && (mem_wstrb != 4'b0000) && q_ready), .waddr(mem_addr[24:0]),
-        .wstrb(mem_wstrb), .wdata(mem_wdata),
-        .refill_req(s_refill), .refill_addr(s_refill_addr),
-        .word_valid(q_word_valid), .word(q_rdata), .refill_done(q_ready)
-    );
+    assign s_hit = 1'b0;
+    assign s_refill = 1'b0;
+    assign s_bdata = 32'b0;
+    assign s_refill_addr = 25'b0;
 
     wire        direct = mem_valid && is_ext && !use_cache && !use_sbuf;
     wire        refill = c_refill || s_refill;

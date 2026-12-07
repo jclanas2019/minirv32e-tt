@@ -253,7 +253,7 @@ async def test_tinyml(dut):
                   len(ref["vectores"]), sum(cyc["dot4"]) / len(cyc["dot4"]),
                   sum(cyc["escalar"]) / len(cyc["escalar"]),
                   sum(cyc["escalar"]) / sum(cyc["dot4"]))
-    assert sum(cyc["escalar"]) > 3 * sum(cyc["dot4"]), "dot4 debería ser bastante más rápido"
+    assert sum(cyc["escalar"]) > 2 * sum(cyc["dot4"]), "dot4 debería ser bastante más rápido"
 
 
 @cocotb.test()
