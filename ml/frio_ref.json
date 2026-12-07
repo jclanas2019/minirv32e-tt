@@ -1,0 +1,240 @@
+{
+ "origen": "simulaci\u00f3n f\u00edsica",
+ "clases": [
+  "normal",
+  "burlete",
+  "compresor"
+ ],
+ "rasgos": [
+  "ciclo de trabajo",
+  "arranques",
+  "T media - consigna",
+  "T max - min",
+  "subida T apagado",
+  "bajada T encendido",
+  "HR media",
+  "HR max - min",
+  "vibraci\u00f3n media",
+  "vibraci\u00f3n m\u00e1x",
+  "aspereza vibraci\u00f3n",
+  "aperturas de puerta",
+  "encendido m\u00e1s largo",
+  "tendencia T",
+  "T m\u00ednima - consigna",
+  "actividad HR"
+ ],
+ "precision_float": 0.97,
+ "precision_int8": 0.9675,
+ "matriz_confusion_int8": [
+  [
+   386,
+   6,
+   10
+  ],
+  [
+   9,
+   387,
+   2
+  ],
+  [
+   11,
+   1,
+   388
+  ]
+ ],
+ "m1": 195,
+ "sh1": 14,
+ "vectores": [
+  {
+   "esperado": 0,
+   "clase": 0,
+   "logits": [
+    5937,
+    -4506,
+    -3115
+   ],
+   "rasgos": [
+    58,
+    48,
+    -1,
+    16,
+    16,
+    25,
+    2,
+    42,
+    32,
+    18,
+    16,
+    16,
+    26,
+    -11,
+    -8,
+    93
+   ]
+  },
+  {
+   "esperado": 0,
+   "clase": 0,
+   "logits": [
+    3689,
+    -5189,
+    1014
+   ],
+   "rasgos": [
+    50,
+    32,
+    -1,
+    18,
+    13,
+    21,
+    11,
+    52,
+    49,
+    27,
+    23,
+    0,
+    30,
+    -3,
+    -9,
+    91
+   ]
+  },
+  {
+   "esperado": 1,
+   "clase": 1,
+   "logits": [
+    279,
+    12218,
+    -4028
+   ],
+   "rasgos": [
+    127,
+    0,
+    10,
+    32,
+    0,
+    -5,
+    22,
+    66,
+    28,
+    32,
+    32,
+    32,
+    127,
+    22,
+    -1,
+    92
+   ]
+  },
+  {
+   "esperado": 1,
+   "clase": 1,
+   "logits": [
+    -2777,
+    12523,
+    -1914
+   ],
+   "rasgos": [
+    127,
+    0,
+    101,
+    13,
+    0,
+    0,
+    19,
+    27,
+    24,
+    31,
+    29,
+    16,
+    127,
+    2,
+    96,
+    52
+   ]
+  },
+  {
+   "esperado": 2,
+   "clase": 2,
+   "logits": [
+    -3618,
+    -6831,
+    15243
+   ],
+   "rasgos": [
+    127,
+    0,
+    1,
+    2,
+    0,
+    0,
+    -28,
+    14,
+    90,
+    66,
+    84,
+    0,
+    127,
+    1,
+    1,
+    45
+   ]
+  },
+  {
+   "esperado": 1,
+   "clase": 0,
+   "logits": [
+    2812,
+    1917,
+    -2296
+   ],
+   "rasgos": [
+    62,
+    48,
+    -1,
+    17,
+    22,
+    25,
+    29,
+    63,
+    46,
+    34,
+    33,
+    0,
+    20,
+    -2,
+    -7,
+    127
+   ]
+  }
+ ],
+ "anticipacion": {
+  "sin_desgaste": {
+   "camaras_con_falsa_alarma": 0,
+   "dias_en_aviso": 0.0,
+   "camaras_con_alarma_clasica": 0
+  },
+  "burlete": {
+   "dia_aviso_modelo_mediana": 39.77777777777778,
+   "desgaste_al_avisar_pct": 33.148148148148145,
+   "camaras_con_aviso": 30,
+   "camaras_con_alarma_clasica": 18,
+   "dia_alarma_clasica_mediana": 74.11111111111111,
+   "anticipacion_dias_mediana": 37.04444444444445,
+   "anticipacion_dias_min": 3.066666666666663,
+   "camaras_sin_alarma_clasica_pero_con_aviso": 12,
+   "camaras_modelo_despues_que_clasica": 0
+  },
+  "compresor": {
+   "dia_aviso_modelo_mediana": 38.355555555555554,
+   "desgaste_al_avisar_pct": 31.962962962962965,
+   "camaras_con_aviso": 30,
+   "camaras_con_alarma_clasica": 22,
+   "dia_alarma_clasica_mediana": 95.13333333333333,
+   "anticipacion_dias_mediana": 58.04444444444445,
+   "anticipacion_dias_min": 23.91111111111111,
+   "camaras_sin_alarma_clasica_pero_con_aviso": 8,
+   "camaras_modelo_despues_que_clasica": 0
+  }
+ }
+}

@@ -1,0 +1,1 @@
+cd src && verilator --lint-only -Wall -Wno-DECLFILENAME -I. project.v minirv5_core.v qspi_mem.v icache.v periph.v i2c_master.v scratchpad.v sbuf.v uart_tx.v uart_rx.v alu.v decoder.v imm_gen.v branch_unit.v lsu.v regfile.v --top-module tt_um_minirv32e_v5

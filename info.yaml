@@ -1,56 +1,68 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "mini-rv32e v5: RISC-V IoT con TinyML (dot4)"
+  author:       "Juan Carlos Lanas Ocampo"
+  discord:      ""
+  description:  "RISC-V RV32E con QSPI rapido, caches, RAM interna, interrupciones, WFI, UART, PWM, I2C, MAC y dot4 int8 para TinyML"
+  language:     "Verilog"
+  clock_hz:     20000000             # 20 MHz -> SCK de la memoria a 10 MHz
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  # Síntesis SKY130 HD: ~160.600 µm² de celdas (caché 29%, RAM interna 12%).
+  # Un tile mide ~167x108 µm (~18.000 µm²). 8x2 = 16 tiles deja ~56% de
+  # ocupación: cerca del límite. Si no rutea, ver README sección 5.
+  tiles: "8x2"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_jclanas2019_minirv32e_v5"   # renómbralo: tt_um_<tu_usuario>_minirv32e_v5
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "minirv5_core.v"
+    - "qspi_mem.v"
+    - "icache.v"
+    - "periph.v"
+    - "i2c_master.v"
+    - "scratchpad.v"
+    - "sbuf.v"
+    - "uart_tx.v"
+    - "uart_rx.v"
+    - "alu.v"
+    - "decoder.v"
+    - "imm_gen.v"
+    - "branch_unit.v"
+    - "lsu.v"
+    - "regfile.v"
+    - "rv32i_defs.vh"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "GPIO_IN[0] / IRQ (rising edge)"
+  ui[1]: "GPIO_IN[1] / I2C SDA (read)"
+  ui[2]: "GPIO_IN[2]"
+  ui[3]: "GPIO_IN[3]"
+  ui[4]: "GPIO_IN[4]"
+  ui[5]: "GPIO_IN[5]"
+  ui[6]: "GPIO_IN[6]"
+  ui[7]: "UART RX"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "UART TX"
+  uo[1]: "HALTED (ECALL)"
+  uo[2]: "TRAP (illegal instruction)"
+  uo[3]: "SLEEP (in WFI)"
+  uo[4]: "GPIO_OUT[0] / I2C SCL"
+  uo[5]: "GPIO_OUT[1] / I2C SDA pull-down (to N-MOSFET gate)"
+  uo[6]: "GPIO_OUT[2] / PWM1"
+  uo[7]: "GPIO_OUT[3] / PWM0"
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  # Bidirectional pins (QSPI Pmod compatible)
+  uio[0]: "CS0# (program memory)"
+  uio[1]: "SD0 / MOSI"
+  uio[2]: "SD1 / MISO"
+  uio[3]: "SCK"
+  uio[4]: "SD2"
+  uio[5]: "SD3"
+  uio[6]: "CS1# (RAM A)"
+  uio[7]: "CS2# (held high)"
 
 # Do not change!
 yaml_version: 6
